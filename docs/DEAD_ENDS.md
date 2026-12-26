@@ -2260,3 +2260,8 @@ tombstone 普查（`.tmp/_tb9.py`，28+ 文件）：2026-12-11 起就有 `libhou
 - **不要拉高 epochs**：本机 26,807 样本下 val_acc 在 K=45 见顶（0.5185），60 起单调下滑（K100 0.4876，K150 0.4813，K300 0.4749）；train_acc 到 100% 是过拟合（val_loss 1.54→5.0）。推荐 45（现有设置 50 可接受）；滑块 5–200 别拉满，设置页 5–300 同理。
 - **10–20 epochs 欠拟合**：val_acc 只有 0.459–0.497，虽然 val_bal 反而高（稀有方向），是模型还不会分类时的假象，别被 bal 骗。
 - **新素材边际收益在递减**：12-16 新批 +1.45pp（8/8，刚过 2σ）；12-18/19 新批 +1.80pp（8/8，未过）；12-21/24/25 新批 +0.61pp（7/8，未过，bal −0.33pp）。继续堆普通对局是低 ROI；瓶颈在信息不足/无评价信号，不在数据量。**单独喂最新素材显著差**（本轮 −7.2pp acc / −8.0pp bal，0/8；前几轮同样）。
+
+## CK 节｜GitHub 敏感历史清理的坑（2026-12-26 19:40）
+- **force push 重写 main 不够**：GitHub 缓存/仍按旧 SHA 可访问旧提交（本仓 `4622eab`、`f60e243` 在 force push 后仍 HTTP 200）。彻底清理需删除旧仓库或从根重建新仓库——本轮已把旧库改名 `Naruto-ai-legacy-20261226` 并把脱敏根提交推到全新 `Peaky-byte/Naruto-ai`；旧库仍含旧对象，必须删除后才能公开。
+- **`gh repo delete` 需要 `delete_repo` scope**：当前 gh token scopes 没有该权限 → 403；`gh auth refresh` 的 device code 流程需要用户完成，不要以为强推干净就完事。
+- **新建私有库后 GitHub 元数据短暂显示 size=0**（实际 refs/tree 可读、1,222 blobs）；以 `git ls-remote` / commit API 为准，别被即时 metadata 误导。
