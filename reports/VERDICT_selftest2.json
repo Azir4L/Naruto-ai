@@ -1,0 +1,27 @@
+{
+ "tag": "selftest2",
+ "npz": "_p_selftest2.npz",
+ "rows": 28530,
+ "train": 21800,
+ "val": 6730,
+ "val_files": 40,
+ "files": 198,
+ "classes": 17,
+ "in_dim": 34,
+ "dup_pct": 7.4,
+ "balacc": 0.4872,
+ "sd": 0.0083,
+ "two_sigma": 0.0059,
+ "per_seed": [
+  0.484,
+  0.478,
+  0.483,
+  0.491,
+  0.494,
+  0.5,
+  0.475,
+  0.492
+ ],
+ "delta_vs_base": -0.0012,
+ "verdict": "噪声内（不要下结论）"
+}

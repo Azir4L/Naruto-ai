@@ -1,0 +1,43 @@
+# 运行产物与大数据（不进版本库）
+.cap/
+.tmp/
+.t/
+ckpt/
+data/
+dist/
+models/
+archive/
+.tmp_*
+*.bak*
+tools/ckpt/
+train/.tmp*/
+*.log
+*.err
+
+# 二进制权重 / 导出 / 媒体
+*.bin
+*.pt
+*.pth
+*.npz
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.webm
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本机快捷方式与运行态知识索引
+*.lnk
+knowledge/extract_state.json
+
+# 误放的重复嵌套目录（与 runtime/ui_assets 内容重复）
+naruto-ai/

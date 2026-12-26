@@ -1,0 +1,10 @@
+﻿import time, relaunch as R, nrtread as NR
+t0=time.time()
+rd = NR.open_reader(); pid=int(R.pid())
+print("open %.2fs reader_pid=%s game_pid=%s" % (time.time()-t0, rd.pid(), pid))
+if int(rd.pid())!=pid: rd.set_pid(pid)
+t1=time.time(); b = rd.block_bin(0x78ad20d033f0, 224*1024); print("224KB in %.3fs len=%d" % (time.time()-t1, len(b)))
+t1=time.time()
+for _ in range(20): rd.block_bin(0x78ad22000000, 224*1024)
+print("20x224KB in %.3fs  => %.1f MB/s" % (time.time()-t1, 20*224/1024.0/(time.time()-t1)))
+rd.close()

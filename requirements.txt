@@ -1,0 +1,15 @@
+# 必装（核心训练/控制台）
+numpy>=2.0
+torch>=2.2
+pillow>=10.0
+
+# 可选（仅特定脚本使用，按需安装）
+# onnxruntime
+# opencv-python
+# gymnasium
+# ai-edge-litert
+# flatbuffers
+# frida
+# faster-whisper
+# lz4
+# pywebview

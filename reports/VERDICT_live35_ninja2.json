@@ -1,0 +1,43 @@
+{
+ "tag": "live35_ninja2",
+ "npz": "bc_live_obs35_ninja2.npz",
+ "rows": 2614,
+ "train": 2067,
+ "val": 547,
+ "val_files": 3,
+ "files": 20,
+ "classes": 17,
+ "in_dim": 57,
+ "dup_pct": 1.3,
+ "balacc": 0.1483,
+ "sd": 0.0077,
+ "two_sigma_seed": 0.0054,
+ "two_sigma": 0.0193,
+ "per_seed": [
+  0.157,
+  0.152,
+  0.155,
+  0.142,
+  0.133,
+  0.152,
+  0.146,
+  0.149
+ ],
+ "tvd_model": 0.5662,
+ "tvd_data": 0.6435,
+ "val_fingerprint": "fc22fb46a38ed247",
+ "val_json": "data/val_split_live.json",
+ "preds_file": "preds_live35_ninja2.npz",
+ "fixed_epochs": 60,
+ "val_seen_runs": 5,
+ "paired_bootstrap": {
+  "obs": -0.011,
+  "se": 0.0096,
+  "lo95": -0.0295,
+  "hi95": 0.0082
+ },
+ "paired_se": 0.0096,
+ "delta_vs_base": -0.011,
+ "verdict": "噪声内（不要下结论）",
+ "threshold_used": 0.0193
+}

@@ -1,0 +1,27 @@
+{
+ "tag": "live35",
+ "npz": "bc_live_obs35.npz",
+ "rows": 1436,
+ "train": 889,
+ "val": 547,
+ "val_files": 3,
+ "files": 11,
+ "classes": 17,
+ "in_dim": 35,
+ "dup_pct": 0.8,
+ "balacc": 0.1627,
+ "sd": 0.0041,
+ "two_sigma": 0.0029,
+ "per_seed": [
+  0.161,
+  0.165,
+  0.163,
+  0.157,
+  0.164,
+  0.163,
+  0.158,
+  0.17
+ ],
+ "tvd_model": 0.6063,
+ "tvd_data": 0.6435
+}

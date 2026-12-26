@@ -1,0 +1,43 @@
+{
+ "tag": "live43",
+ "npz": "bc_live_obs43.npz",
+ "rows": 1436,
+ "train": 889,
+ "val": 547,
+ "val_files": 3,
+ "files": 11,
+ "classes": 17,
+ "in_dim": 43,
+ "dup_pct": 0.6,
+ "balacc": 0.1545,
+ "sd": 0.0041,
+ "two_sigma_seed": 0.0029,
+ "two_sigma": 0.0149,
+ "per_seed": [
+  0.163,
+  0.151,
+  0.151,
+  0.158,
+  0.152,
+  0.154,
+  0.153,
+  0.153
+ ],
+ "tvd_model": 0.676,
+ "tvd_data": 0.6435,
+ "val_fingerprint": "fc22fb46a38ed247",
+ "val_json": "data/val_split_live.json",
+ "preds_file": "preds_live43.npz",
+ "fixed_epochs": 60,
+ "val_seen_runs": 2,
+ "paired_bootstrap": {
+  "obs": -0.0048,
+  "se": 0.0075,
+  "lo95": -0.0194,
+  "hi95": 0.0102
+ },
+ "paired_se": 0.0075,
+ "delta_vs_base": -0.0048,
+ "verdict": "噪声内（不要下结论）",
+ "threshold_used": 0.0149
+}

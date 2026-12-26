@@ -1,0 +1,27 @@
+{
+ "tag": "humantest",
+ "npz": "_p_humantest.npz",
+ "rows": 28534,
+ "train": 21804,
+ "val": 6730,
+ "val_files": 40,
+ "files": 199,
+ "classes": 17,
+ "in_dim": 34,
+ "dup_pct": 7.4,
+ "balacc": 0.4867,
+ "sd": 0.0042,
+ "two_sigma": 0.003,
+ "per_seed": [
+  0.493,
+  0.482,
+  0.488,
+  0.484,
+  0.483,
+  0.486,
+  0.485,
+  0.493
+ ],
+ "delta_vs_base": -0.0017,
+ "verdict": "噪声内（不要下结论）"
+}

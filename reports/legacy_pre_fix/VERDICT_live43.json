@@ -1,0 +1,29 @@
+{
+ "tag": "live43",
+ "npz": "bc_live_obs43.npz",
+ "rows": 1436,
+ "train": 889,
+ "val": 547,
+ "val_files": 3,
+ "files": 11,
+ "classes": 17,
+ "in_dim": 43,
+ "dup_pct": 0.6,
+ "balacc": 0.1621,
+ "sd": 0.0048,
+ "two_sigma": 0.0034,
+ "per_seed": [
+  0.169,
+  0.154,
+  0.163,
+  0.16,
+  0.165,
+  0.161,
+  0.159,
+  0.167
+ ],
+ "tvd_model": 0.676,
+ "tvd_data": 0.6435,
+ "delta_vs_base": -0.0006,
+ "verdict": "噪声内（不要下结论）"
+}

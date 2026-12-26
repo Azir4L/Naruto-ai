@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NARUTO AI · 火影陪练控制台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ffb347'/%3E%3Cstop offset='1' stop-color='%23ff4d2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0d13'/%3E%3Cpath d='M32 9l5 14 12-7-7 12 14 5-14 5 7 12-12-7-5 14-5-14-12 7 7-12-14-5 14-5-7-12 12 7z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%230b0d13'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body data-accent="ember">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.8 20v-5.6h4.4V20"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M21 19H3"/><path d="m4 6 6-3 6 4 5-4"/></symbol>
+  <symbol id="i-logs" viewBox="0 0 24 24"><path d="m5 7 4 4-4 4"/><path d="M12 16h7"/><rect x="3" y="3" width="18" height="18" rx="3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/><circle cx="12" cy="12" r="7.2" opacity=".35"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.6L20 16"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l.8 12.5h9.4L17.5 7"/><path d="M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M9.5 2.5v4M14.5 2.5v4M9.5 17.5v4M14.5 17.5v4M2.5 9.5h4M2.5 14.5h4M17.5 9.5h4M17.5 14.5h4"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7.5 8h9a5 5 0 0 1 4.8 6.3l-.7 2.8a2.6 2.6 0 0 1-4.4 1.1L14.5 16h-5l-1.7 2.2a2.6 2.6 0 0 1-4.4-1.1l-.7-2.8A5 5 0 0 1 7.5 8z"/><path d="M8.5 11v4M6.5 13h4"/><circle cx="16" cy="12" r=".8" fill="currentColor"/><circle cx="18" cy="14" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 7V5.5a2.5 2.5 0 1 0-2.5 2.5H9zm0 0h6m-6 0v10m6-10V5.5A2.5 2.5 0 1 1 17.5 8H15zm0 0v10m0 0h-6m6 0v1.5a2.5 2.5 0 1 0 2.5-2.5H15zM9 17H7.5A2.5 2.5 0 1 0 10 19.5V17z"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+</svg>
+
+<div id="ambient" aria-hidden="true">
+  <div class="silk silk-a"></div>
+  <div class="silk silk-b"></div>
+  <div class="silk silk-c"></div>
+  <div class="silk-grid"></div>
+</div>
+
+<div class="app" id="app">
+  <header class="titlebar pywebview-drag-region" id="titlebar">
+    <div class="tb-brand">
+      <div class="app-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><defs><linearGradient id="markG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc35c"/><stop offset="1" stop-color="#ff4d2e"/></linearGradient></defs><path d="M24 5l3.8 10.8 9-5.3-5.3 9L42 24l-10.5 4.5 5.3 9-9-5.3L24 43l-3.8-10.8-9 5.3 5.3-9L6 24l10.5-4.5-5.3-9 9 5.3z" fill="url(#markG)"/><circle cx="24" cy="24" r="4.2" fill="#0b0d13"/></svg>
+      </div>
+      <div class="tb-titles">
+        <span class="tb-name">NARUTO AI</span>
+        <span class="tb-sub" id="tbPageName">驾驶舱</span>
+      </div>
+    </div>
+    <div class="tb-center">
+      <div class="tb-pill" id="tbColPill"><i class="dot" id="tbColDot"></i><span id="tbColText">采集器待命</span></div>
+      <div class="tb-pill" id="tbAiPill"><i class="dot" id="tbAiDot"></i><span id="tbAiText">AI 待命</span></div>
+    </div>
+    <div class="tb-right">
+      <button class="tb-cmd" id="tbCmd" title="快捷操作 (Ctrl+K)"><svg class="ic"><use href="#i-command"/></svg><span>快捷操作</span><kbd>Ctrl K</kbd></button>
+      <div class="win-ctrls" id="winCtrls">
+        <button class="wc" id="winMin" title="最小化"><svg class="ic"><use href="#i-minus"/></svg></button>
+        <button class="wc" id="winMax" title="最大化 / 还原"><svg class="ic"><use href="#i-max"/></svg></button>
+        <button class="wc close" id="winClose" title="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar">
+      <div class="side-cap">工作台</div>
+      <nav class="nav" id="nav">
+        <div class="nav-indicator" id="navIndicator"></div>
+        <button class="nav-item active" data-page="home"><svg class="ic"><use href="#i-home"/></svg><span>驾驶舱</span><em>01</em></button>
+        <button class="nav-item" data-page="games"><svg class="ic"><use href="#i-folder"/></svg><span>对局库</span><em>02</em></button>
+        <button class="nav-item" data-page="train"><svg class="ic"><use href="#i-train"/></svg><span>训练</span><em>03</em></button>
+        <button class="nav-item" data-page="logs"><svg class="ic"><use href="#i-logs"/></svg><span>日志</span><em>04</em></button>
+        <button class="nav-item" data-page="knowledge"><svg class="ic"><use href="#i-db"/></svg><span>知识库</span><em>05</em></button>
+        <button class="nav-item" data-page="settings"><svg class="ic"><use href="#i-settings"/></svg><span>设置</span><em>06</em></button>
+      </nav>
+
+      <div class="side-status">
+        <div class="side-cap">系统状态</div>
+        <div class="s-row"><i class="dot" id="sideEmuDot"></i><span>模拟器</span><b id="sideEmuText">检测中</b></div>
+        <div class="s-row"><i class="dot" id="sideGameDot"></i><span>游戏</span><b id="sideGameText">—</b></div>
+        <div class="s-row"><i class="dot" id="sideColDot"></i><span>采集器</span><b id="sideColText">待命</b></div>
+        <div class="s-row"><i class="dot" id="sideAiDot"></i><span>AI</span><b id="sideAiText">待命</b></div>
+      </div>
+
+      <div class="side-bottom">
+        <button class="side-btn" id="sideOpenRoot"><svg class="ic"><use href="#i-folder"/></svg><span>打开项目目录</span></button>
+        <button class="side-btn" id="btnPalette"><svg class="ic"><use href="#i-bolt"/></svg><span>命令面板</span><kbd>⌃K</kbd></button>
+        <div class="side-ver">NARUTO AI <span>v2.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <!-- ================= HOME ================= -->
+      <section class="page active" id="page-home">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">OVERVIEW</div>
+            <h1>驾驶舱</h1>
+            <p class="page-sub">当前对局、AI 决策与采集状态，一屏掌握。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" id="btnHomeRoot"><svg class="ic"><use href="#i-folder"/></svg>打开目录</button>
+            <button class="btn ghost" id="btnHomeHarvest"><svg class="ic"><use href="#i-play"/></svg><span>一键拉取精彩战报</span></button>
+            <button class="btn" id="btnHomeCollect"><svg class="ic"><use href="#i-play"/></svg><span>启动采集</span></button>
+          </div>
+        </div>
+
+        <div class="bento">
+          <section class="card hero span-8">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-chip"/></svg></span><div><h2>AI 驾驶员</h2><p>模型实时决策 · BC 策略</p></div></div>
+              <div class="badge" id="aiBadge"><i class="dot"></i><span id="aiBadgeText">待命</span></div>
+            </div>
+            <div class="hero-grid">
+              <div class="ring-wrap" id="confRing">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent-hi)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+                  <circle class="ring-bg" cx="60" cy="60" r="50"/>
+                  <circle class="ring-fg" id="confArc" cx="60" cy="60" r="50"/>
+                </svg>
+                <div class="ring-orbit"></div>
+                <div class="ring-center">
+                  <span class="ring-cap">当前决策</span>
+                  <strong id="aiAction">待命</strong>
+                  <span class="ring-sub" id="aiActionSub">等待 AI 启动</span>
+                  <span class="ring-conf" id="confValue">--</span>
+                </div>
+              </div>
+              <div class="hero-right">
+                <div class="field-row">
+                  <label class="field-label" for="aiModel">决策模型</label>
+                  <select id="aiModel" class="select"></select>
+                  <div class="hint" id="aiModelHint">加载模型中…</div>
+                </div>
+                <div class="field-row">
+                  <label class="field-label">运行模式</label>
+                  <div class="seg" id="aiModeSeg">
+                    <button data-mode="control" class="active">接管按键</button>
+                    <button data-mode="observe">仅观察</button>
+                  </div>
+                  <div class="hint" id="aiModeHint">接管按键：AI 会向模拟器发送操作。</div>
+                </div>
+                <label class="switch-row" for="aiGateCd">
+                  <div><b>技能 CD 门控</b><small>技能冷却时自动回退到普攻 / 走位</small></div>
+                  <input type="checkbox" id="aiGateCd" class="switch">
+                </label>
+                <div class="hero-actions">
+                  <button class="btn primary" id="btnAiStart"><svg class="ic"><use href="#i-play"/></svg><span>启动 AI</span></button>
+                  <button class="btn danger-ghost" id="btnAiStop"><svg class="ic"><use href="#i-stop"/></svg><span>停止</span></button>
+                  <span class="run-tag" id="aiGateTag"></span>
+                </div>
+                <div class="reason-line"><span>状态</span><p id="aiReason">尚未启动。</p></div>
+              </div>
+            </div>
+            <div class="hero-foot">
+              <div class="top3">
+                <div class="mini-cap">决策分布 Top 3</div>
+                <div id="aiTop3" class="top3-list"></div>
+              </div>
+              <div class="hero-stats">
+                <div class="hstat"><span>推理频率</span><b id="aiStatFps">--</b><small>Hz</small></div>
+                <div class="hstat"><span>置信度</span><b id="aiStatConf">--</b><small>%</small></div>
+                <div class="hstat"><span>决策数</span><b id="aiStatDec">0</b><small>次</small></div>
+                <div class="hstat"><span>当前对局</span><b id="aiStatSession" class="small">—</b></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card telemetry span-4">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-eye"/></svg></span><div><h2>实时战场</h2><p id="telFile">等待遥测数据</p></div></div>
+              <div class="badge quiet" id="telTag"><i class="dot"></i><span>最新对局</span></div>
+            </div>
+            <div id="telEmpty" class="empty small">暂无对局遥测，开始采集后这里会实时刷新。</div>
+            <div id="telBody">
+              <div class="duel">
+                <div class="hp-side self">
+                  <div class="hp-top"><span class="hp-name" id="telSelfName">我方</span><b id="telSelfPct">--</b></div>
+                  <div class="hp-track"><div class="hp-fill" id="telSelfBar"></div></div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="hp-side opp">
+                  <div class="hp-top"><span class="hp-name" id="telOppName">对手</span><b id="telOppPct">--</b></div>
+                  <div class="hp-track"><div class="hp-fill" id="telOppBar"></div></div>
+                </div>
+              </div>
+              <div class="tel-meta">
+                <div><span>距离</span><b id="telDist">--</b></div>
+                <div><span>RD</span><b id="telRd">--</b></div>
+                <div><span>数据延迟</span><b id="telAge">--</b></div>
+              </div>
+              <div class="cd-block">
+                <div class="mini-cap"><span>我方技能</span><small>冷却 / 就绪</small></div>
+                <div class="cd-grid" id="cdSelf"></div>
+              </div>
+              <div class="cd-block">
+                <div class="mini-cap"><span>对手技能</span><small>实时观测</small></div>
+                <div class="cd-grid" id="cdOpp"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card span-4">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-gamepad"/></svg></span><div><h2>运行控制</h2><p>采集器 · 对手 CD 面板</p></div></div>
+            </div>
+            <div class="sys-list">
+              <div class="sys-row">
+                <i class="dot" id="ctlColDot"></i>
+                <div class="sys-txt"><b>采集器</b><small id="ctlColDesc">未运行</small></div>
+                <span class="pill" id="ctlColPill">待命</span>
+              </div>
+              <div class="sys-row">
+                <i class="dot" id="ctlAiDot"></i>
+                <div class="sys-txt"><b>AI 接入</b><small id="ctlAiDesc">未运行</small></div>
+                <span class="pill" id="ctlAiPill">待命</span>
+              </div>
+              <div class="sys-row">
+                <i class="dot" id="ctlHudDot"></i>
+                <div class="sys-txt"><b>对手 CD 悬浮面板</b><small id="ctlHudDesc">未运行</small></div>
+                <div class="row-btns">
+                  <button class="btn xs" id="btnHudStart">启动</button>
+                  <button class="btn xs ghost" id="btnHudStop">停止</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card span-4">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-db"/></svg></span><div><h2>训练资产</h2><p id="dsMtime">尚未构建数据集</p></div></div>
+              <button class="link-btn" id="btnGoTrain">去训练 <svg class="ic"><use href="#i-chev"/></svg></button>
+            </div>
+            <div class="stat-trio">
+              <div><span>样本</span><b id="dsSamples">--</b></div>
+              <div><span>对局组</span><b id="dsGroups">--</b></div>
+              <div><span>多数类</span><b id="dsMajority">--</b></div>
+            </div>
+            <div class="ds-actions">
+              <button class="btn block" id="btnBuildHome"><svg class="ic"><use href="#i-refresh"/></svg><span>重建训练集</span></button>
+            </div>
+          </section>
+
+          <section class="card span-4">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-clock"/></svg></span><div><h2>最近对局</h2><p>本地录制队列</p></div></div>
+              <button class="link-btn" id="btnRecentAll">全部 <svg class="ic"><use href="#i-chev"/></svg></button>
+            </div>
+            <div class="recent-list" id="homeRecentList"></div>
+          </section>
+
+          <section class="card span-12" id="harvestCard">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-play"/></svg></span><div><h2>精彩战报采集</h2><p>视觉识别观看人数 · 筛选高人气 · 自动拉取回放录制</p></div></div>
+              <span class="pill" id="hvPill">待命</span>
+            </div>
+            <div class="harvest-grid">
+              <div class="harvest-main">
+                <div class="stat-trio">
+                  <div><span>已扫描条目</span><b id="hvScanned">0</b></div>
+                  <div><span>符合筛选</span><b id="hvEligible">0</b></div>
+                  <div><span>已录制</span><b id="hvDone">0</b></div>
+                </div>
+                <div class="harvest-ctl">
+                  <label class="harvest-min">观看数 ≥ <input id="hvMinViews" type="number" min="0" max="100000" step="5" class="input" value="20"></label>
+                  <button class="btn" id="btnHarvestStart"><svg class="ic"><use href="#i-play"/></svg><span>一键拉取精彩战报</span></button>
+                  <button class="btn ghost" id="btnHarvestStop"><svg class="ic"><use href="#i-stop"/></svg><span>停止</span></button>
+                </div>
+              </div>
+              <div class="harvest-side">
+                <div class="harvest-line"><span>当前</span><b id="hvCurrent">—</b></div>
+                <div class="harvest-line"><span>低人气跳过</span><b id="hvSkipped">0</b></div>
+                <div class="harvest-last" id="hvLast">等待启动：请先把游戏停在“精彩战报”列表或段位赛页面。</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= GAMES ================= -->
+      <section class="page" id="page-games">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">LIBRARY</div>
+            <h1>对局库</h1>
+            <p class="page-sub" id="gameCount">共 0 局 · 已录制数据可筛选、丢弃或恢复。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" id="btnGamesOpenDir"><svg class="ic"><use href="#i-folder"/></svg>打开目录</button>
+            <button class="btn ghost" id="btnGamesRefresh"><svg class="ic"><use href="#i-refresh"/></svg>刷新</button>
+            <button class="btn" id="btnGamesBuild"><svg class="ic"><use href="#i-db"/></svg>重建训练集</button>
+          </div>
+        </div>
+        <div class="toolbar card">
+          <div class="search-box"><svg class="ic"><use href="#i-search"/></svg><input id="gameSearch" type="text" placeholder="搜索文件名 / 忍者 / 日期…" autocomplete="off"></div>
+          <div class="seg filter-seg" id="gameFilters">
+            <button data-filter="all" class="active">全部</button>
+            <button data-filter="done">可训练</button>
+            <button data-filter="recording">录制中</button>
+            <button data-filter="discarded">已丢弃</button>
+          </div>
+          <span class="sel-count" id="gameSelCount">已选 0</span>
+        </div>
+        <div class="table-card card">
+          <div class="table-head">
+            <span></span><span>时间</span><span>忍者对位</span><span>拍数</span><span>时长</span><span>频率</span><span>大小</span><span>状态</span><span></span>
+          </div>
+          <div class="games-list" id="gamesList"></div>
+          <div class="empty" id="gamesEmpty" hidden>没有匹配的对局。</div>
+        </div>
+        <div class="batch-bar" id="batchBar">
+          <span id="batchText">已选 0 项</span>
+          <button class="btn sm" id="batchDiscard"><svg class="ic"><use href="#i-trash"/></svg>丢弃所选</button>
+          <button class="btn sm" id="batchRestore"><svg class="ic"><use href="#i-restore"/></svg>恢复所选</button>
+          <button class="btn sm ghost" id="batchClear">取消选择</button>
+        </div>
+      </section>
+
+      <!-- ================= TRAIN ================= -->
+      <section class="page" id="page-train">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">TRAINING</div>
+            <h1>训练</h1>
+      <p class="page-sub">从本地对局构建观测数据集（35 维状态 + 真实忍者身份 + 秘卷/通灵特征 + 动作历史），训练新的 BC 模型。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" id="btnTrainOpenData"><svg class="ic"><use href="#i-folder"/></svg>数据目录</button>
+            <button class="btn ghost" id="btnTrainOpenCkpt"><svg class="ic"><use href="#i-folder"/></svg>模型目录</button>
+          </div>
+        </div>
+        <div class="bento">
+          <section class="card span-5">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-db"/></svg></span><div><h2>训练集 <span class="pill warn" id="trainStalePill" style="display:none">有新素材</span></h2><p id="trainFile">data/ui_live35.npz</p></div></div>
+              <button class="btn xs" id="btnBuildDataset"><svg class="ic"><use href="#i-refresh"/></svg><span>重建</span></button>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-box"><span>样本数</span><b id="trainSamples">--</b></div>
+              <div class="stat-box"><span>对局组</span><b id="trainGroups">--</b></div>
+              <div class="stat-box"><span>输入维度</span><b id="trainDim">--</b></div>
+              <div class="stat-box"><span>多数类占比</span><b id="trainMajority">--</b></div>
+            </div>
+            <div class="mini-cap" id="trainStaleHint" style="display:none"><span>有新素材尚未进训练集</span><small></small></div>
+            <div class="mini-cap"><span>动作分布</span><small>17 类</small></div>
+            <div id="actionDist" class="action-dist"></div>
+          </section>
+
+          <section class="card span-7">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-train"/></svg></span><div><h2>开始训练</h2><p>scripts/train_ui_model.py · 输出 ckpt/ui_live35.pt</p></div></div>
+              <span class="pill" id="trainJobPill">空闲</span>
+            </div>
+            <div class="train-controls">
+              <div class="field-row grow">
+                <label class="field-label" for="trainEpochs">训练轮数 epochs <b id="trainEpochsVal">45</b></label>
+                <input type="range" id="trainEpochs" min="5" max="200" step="5" value="45" class="range">
+              </div>
+              <button class="btn primary big" id="btnStartTrain"><svg class="ic"><use href="#i-play"/></svg><span>开始训练</span></button>
+            </div>
+            <div class="progress"><div class="progress-fill" id="trainProgress"></div></div>
+            <div class="job-status" id="trainJobStatus">尚无任务。</div>
+            <div class="terminal" id="trainLog"></div>
+          </section>
+
+          <section class="card span-12">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-chip"/></svg></span><div><h2>模型</h2><p id="modelCount">0 个可用</p></div></div>
+            </div>
+            <div class="model-grid" id="modelList"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= LOGS ================= -->
+      <section class="page" id="page-logs">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">CONSOLE</div>
+            <h1>日志</h1>
+            <p class="page-sub">控制台事件与构建 / 训练任务输出。</p>
+          </div>
+          <div class="head-actions">
+            <label class="checkline"><input type="checkbox" id="logFollow" checked> 自动跟随</label>
+            <button class="btn ghost" id="btnLogsRefresh"><svg class="ic"><use href="#i-refresh"/></svg>刷新</button>
+          </div>
+        </div>
+        <div class="card log-card">
+          <div class="log-bar">
+            <div class="seg" id="logTabs">
+              <button data-logtab="events" class="active">事件</button>
+              <button data-logtab="job">任务输出</button>
+            </div>
+            <div class="search-box small"><svg class="ic"><use href="#i-search"/></svg><input id="logSearch" placeholder="筛选日志…" autocomplete="off"></div>
+            <span class="log-count" id="logCount"></span>
+          </div>
+          <div class="log-box" id="logBox"></div>
+        </div>
+      </section>
+
+      <!-- ================= KNOWLEDGE ================= -->
+      <section class="page" id="page-knowledge">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">KNOWLEDGE</div>
+            <h1>知识库</h1>
+            <p class="page-sub">人工补充或从训练对局自动提取忍者、密卷、通灵与通用操作知识，审批后注入 AI。</p>
+          </div>
+          <div class="head-actions"><span class="saved-tag" id="kbTopTag">workbuddy / deepseek-v4.1-flash</span></div>
+        </div>
+        <div class="bento">
+          <section class="card span-7">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-db"/></svg></span><div><h2>补充知识</h2><p>写一句话或一段资料，提交后由大模型自动归类</p></div></div>
+              <span class="badge quiet" id="kbClassBadge"><i class="dot"></i><span>自动分类</span></span>
+            </div>
+            <textarea id="kbInput" class="kb-textarea" maxlength="4000" placeholder="例：宇智波佐助[侠隐江湖] 二技能接普攻可以骗替身；面对霸体先用秘卷或通灵顶住再反打……"></textarea>
+            <div class="kb-form-row">
+              <select id="kbCategory" class="input kb-select">
+                <option value="auto">自动判定（大模型）</option>
+                <option value="ninja">忍者</option>
+                <option value="scroll">密卷</option>
+                <option value="summon">通灵</option>
+                <option value="general">通用操作</option>
+              </select>
+              <button class="btn" id="btnKbAdd"><svg class="ic"><use href="#i-check"/></svg><span>提交并分类</span></button>
+            </div>
+            <div class="kb-hint" id="kbHint">分类模型：workbuddy / deepseek-v4.1-flash · 自动归类为 忍者 / 密卷 / 通灵 / 通用操作</div>
+          </section>
+          <section class="card span-5">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-chip"/></svg></span><div><h2>分类统计</h2><p>已启用知识参与在线提示编译</p></div></div>
+            </div>
+            <div class="kb-stats">
+              <div class="kb-stat"><span>忍者</span><b id="kbNinja">0</b></div>
+              <div class="kb-stat"><span>密卷</span><b id="kbScroll">0</b></div>
+              <div class="kb-stat"><span>通灵</span><b id="kbSummon">0</b></div>
+              <div class="kb-stat"><span>通用操作</span><b id="kbGeneral">0</b></div>
+            </div>
+            <div class="kb-meta" id="kbMeta">已加载 0 条</div>
+            <div class="kb-meta" id="kbEngine">在线提示规则 0 条</div>
+            <p class="kb-note">提交内容保存到 knowledge/entries.json；启用条目会编译成在线动作偏好（knowledge/compiled.json），AI 启动或运行中自动热加载。</p>
+          </section>
+          <section class="card span-12">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-chip"/></svg></span><div><h2>自动提取对局知识</h2><p>训练结束后自动分析新采集对局，生成候选条目待人工审批</p></div></div>
+              <div class="kb-extract-actions">
+                <span class="badge quiet" id="kbExtractBadge"><i class="dot"></i><span>待命</span></span>
+                <button class="btn xs" id="btnKbExtract"><svg class="ic"><use href="#i-refresh"/></svg><span>立即提取</span></button>
+              </div>
+            </div>
+            <div class="kb-extract-grid">
+              <div class="kb-meta" id="kbExtractInfo">尚未从对局素材提取知识。</div>
+              <div class="kb-meta" id="kbExtractCounts">待审批 0 · 本次新增 0 · 重复跳过 0</div>
+            </div>
+          </section>
+          <section class="card span-12">
+            <div class="card-head">
+              <div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-logs"/></svg></span><div><h2>知识条目</h2><p>待审批条目通过后才会参与 AI 偏置；可随时修改、重新分类、启用或删除</p></div></div>
+              <div class="kb-extract-actions"><span class="badge warn" id="kbPendingBadge">待审批 0</span><span class="badge quiet" id="kbCountBadge">0 条</span></div>
+            </div>
+            <div class="kb-list" id="kbList"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= SETTINGS ================= -->
+      <section class="page" id="page-settings">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">PREFERENCES</div>
+            <h1>设置</h1>
+            <p class="page-sub">外观与运行参数，修改后自动保存。</p>
+          </div>
+          <div class="head-actions"><span class="saved-tag" id="settingsSaved">已自动保存</span></div>
+        </div>
+        <div class="settings-grid">
+          <section class="card">
+            <div class="card-head"><div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><div><h2>外观与动效</h2><p>参考 Cloudy 的液态玻璃与丝绸背景</p></div></div></div>
+            <div class="set-group">
+              <div class="set-row"><div><b>主题色</b><small>点击色板，从点击位置圆形扩散</small></div><div class="swatches" id="accentSwatches"><button class="swatch ember" data-accent="ember" title="业火橙"></button><button class="swatch cyan" data-accent="cyan" title="查克拉青"></button><button class="swatch violet" data-accent="violet" title="幻术紫"></button><button class="swatch emerald" data-accent="emerald" title="风遁绿"></button></div></div>
+              <label class="switch-row"><div><b>动态丝绸背景</b><small>缓慢流动的渐变光雾，仅使用 transform 动画</small></div><input type="checkbox" id="prefSilk" class="switch"></label>
+              <label class="switch-row"><div><b>液态玻璃</b><small>卡片背景模糊与高光描边</small></div><input type="checkbox" id="prefGlass" class="switch"></label>
+              <label class="switch-row"><div><b>界面动效</b><small>页面过渡、抽屉与微交互</small></div><input type="checkbox" id="prefMotion" class="switch"></label>
+              <label class="switch-row"><div><b>省电模式</b><small>一键关闭玻璃、动态背景与大部分动效</small></div><input type="checkbox" id="prefLowPower" class="switch"></label>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-chip"/></svg></span><div><h2>运行参数</h2><p>启动采集器 / AI / 训练时生效</p></div></div></div>
+            <div class="set-group">
+              <div class="set-row col">
+                <div><b>AI 运行模式</b><small>接管按键会实际发送操作；仅观察只写决策状态</small></div>
+                <div class="seg" id="setAiMode"><button data-mode="control">接管按键</button><button data-mode="observe">仅观察</button></div>
+              </div>
+              <label class="switch-row"><div><b>技能 CD 门控</b><small>技能冷却中回退到普攻或走位</small></div><input type="checkbox" id="setGateCd" class="switch"></label>
+              <div class="set-row col">
+                <div><b>推理间隔 <span id="setAiIntervalVal">0.08 s</span></b><small>AI 决策最小间隔</small></div>
+                <input type="range" id="setAiInterval" min="0.03" max="0.5" step="0.01" class="range">
+              </div>
+              <div class="set-row col">
+                <div><b>采集采样频率 <span id="setHzVal">10 Hz</span></b><small>下次启动采集器生效</small></div>
+                <input type="range" id="setHz" min="1" max="30" step="1" class="range">
+              </div>
+              <div class="set-row col">
+                <div><b>默认训练轮数</b><small>训练页滑块会同步此值</small></div>
+                <input type="number" id="setEpochs" min="5" max="300" step="5" class="input">
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-folder"/></svg></span><div><h2>目录与窗口</h2><p>快速打开本地数据</p></div></div></div>
+            <div class="set-group">
+              <div class="dir-grid">
+                <button class="dir-btn" data-open="live"><span>对局数据</span><small>.cap/live</small></button>
+                <button class="dir-btn" data-open="discarded"><span>已丢弃</span><small>_discarded</small></button>
+                <button class="dir-btn" data-open="data"><span>训练集</span><small>data/</small></button>
+                <button class="dir-btn" data-open="ckpt"><span>模型</span><small>ckpt/</small></button>
+                <button class="dir-btn" data-open="reports"><span>报告</span><small>reports/</small></button>
+                <button class="dir-btn" data-open="root"><span>项目根目录</span><small>naruto-ai/</small></button>
+              </div>
+              <label class="switch-row" id="onTopRow"><div><b>窗口置顶</b><small>让控制台始终显示在游戏窗口旁</small></div><input type="checkbox" id="setOnTop" class="switch"></label>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-command"/></svg></span><div><h2>快捷键</h2><p>桌面窗口内生效</p></div></div></div>
+            <div class="shortcut-list">
+              <div><kbd>Ctrl</kbd><kbd>K</kbd><span>打开命令面板</span></div>
+              <div><kbd>1</kbd><kbd>…</kbd><kbd>6</kbd><span>切换侧栏页面</span></div>
+              <div><kbd>Esc</kbd><span>关闭抽屉 / 命令面板</span></div>
+              <div><kbd>F5</kbd><span>立即刷新状态</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="rz rz-n" data-rz="n"></div><div class="rz rz-s" data-rz="s"></div><div class="rz rz-e" data-rz="e"></div><div class="rz rz-w" data-rz="w"></div><div class="rz rz-ne" data-rz="ne"></div><div class="rz rz-nw" data-rz="nw"></div><div class="rz rz-se" data-rz="se"></div><div class="rz rz-sw" data-rz="sw"></div>
+
+<div class="drawer-backdrop" id="drawer" hidden>
+  <div class="drawer-panel">
+    <div class="drawer-head"><div><div class="eyebrow">GAME RECORD</div><h2 id="drawerTitle">对局详情</h2></div><button class="icon-btn" id="drawerClose" title="关闭"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-panel">
+    <div class="palette-input"><svg class="ic"><use href="#i-search"/></svg><input id="paletteInput" placeholder="输入命令或页面名称…" autocomplete="off"><kbd>ESC</kbd></div>
+    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 执行</span></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>

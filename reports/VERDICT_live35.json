@@ -1,0 +1,33 @@
+{
+ "tag": "live35",
+ "npz": "bc_live_obs35.npz",
+ "rows": 1436,
+ "train": 889,
+ "val": 547,
+ "val_files": 3,
+ "files": 11,
+ "classes": 17,
+ "in_dim": 35,
+ "dup_pct": 0.8,
+ "balacc": 0.1593,
+ "sd": 0.0055,
+ "two_sigma_seed": 0.0039,
+ "two_sigma": 0.0039,
+ "per_seed": [
+  0.156,
+  0.163,
+  0.163,
+  0.148,
+  0.161,
+  0.161,
+  0.158,
+  0.165
+ ],
+ "tvd_model": 0.6063,
+ "tvd_data": 0.6435,
+ "val_fingerprint": "fc22fb46a38ed247",
+ "val_json": "data/val_split_live.json",
+ "preds_file": "preds_live35.npz",
+ "fixed_epochs": 60,
+ "val_seen_runs": 1
+}

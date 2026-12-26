@@ -1,0 +1,25 @@
+{
+ "tag": "c0_base",
+ "npz": "_ab_all380.npz",
+ "rows": 28530,
+ "train": 21800,
+ "val": 6730,
+ "val_files": 40,
+ "files": 198,
+ "classes": 17,
+ "in_dim": 34,
+ "dup_pct": 7.4,
+ "balacc": 0.48,
+ "sd": 0.0048,
+ "two_sigma": 0.0048,
+ "per_seed": [
+  0.474,
+  0.479,
+  0.482,
+  0.485
+ ],
+ "tvd_model": 0.4436,
+ "tvd_data": 0.5065,
+ "delta_vs_base": -0.0084,
+ "verdict": "**显著**"
+}

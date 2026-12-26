@@ -1,0 +1,23 @@
+{
+ "tag": "base_all380",
+ "npz": "_ab_all380.npz",
+ "rows": 28530,
+ "train": 21800,
+ "val": 6730,
+ "val_files": 40,
+ "files": 198,
+ "classes": 17,
+ "in_dim": 34,
+ "dup_pct": 7.4,
+ "balacc": 0.4884,
+ "sd": 0.0079,
+ "two_sigma": 0.0064,
+ "per_seed": [
+  0.484,
+  0.478,
+  0.483,
+  0.491,
+  0.494,
+  0.5
+ ]
+}

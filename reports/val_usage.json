@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "by_fingerprint": {
+  "fc22fb46a38ed247": {
+   "val_json": "data/val_split_live.json",
+   "runs": 5,
+   "tags": [
+    "live35",
+    "live43",
+    "live35_all",
+    "live35_ninja",
+    "live35_ninja2"
+   ],
+   "first": "2026-12-14 22:16:25",
+   "last": "2026-12-14 23:26:38"
+  },
+  "2f19c348621b1758": {
+   "val_json": "data/val_split_live_v2.json",
+   "runs": 3,
+   "tags": [
+    "live35_v2",
+    "live35_ninja_v2",
+    "live35_ninja2_v2"
+   ],
+   "first": "2026-12-14 23:04:34",
+   "last": "2026-12-14 23:28:57"
+  },
+  "6ec571fb570a80da": {
+   "val_json": "data/val_split_live.json",
+   "runs": 2,
+   "tags": [
+    "live35_old_nohp",
+    "live35_all_nohp"
+   ],
+   "first": "2026-12-14 23:08:29",
+   "last": "2026-12-14 23:09:48"
+  }
+ }
+}

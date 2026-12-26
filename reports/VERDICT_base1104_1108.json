@@ -1,0 +1,23 @@
+{
+ "tag": "base1104_1108",
+ "npz": "bc_all_g_obs34.npz",
+ "rows": 10557,
+ "train": 8199,
+ "val": 2358,
+ "val_files": 7,
+ "files": 31,
+ "classes": 11,
+ "in_dim": 34,
+ "dup_pct": 18.2,
+ "balacc": 0.6922,
+ "sd": 0.0033,
+ "two_sigma": 0.0027,
+ "per_seed": [
+  0.694,
+  0.693,
+  0.695,
+  0.693,
+  0.686,
+  0.692
+ ]
+}

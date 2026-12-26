@@ -1,0 +1,88 @@
+{
+ "version": 1,
+ "updated": 1798196508.12663,
+ "updated_str": "2026-12-25 19:01:48",
+ "count": 276,
+ "active": 9,
+ "counts": {
+  "ninja": 54,
+  "scroll": 49,
+  "summon": 43,
+  "general": 130
+ },
+ "rules": [
+  {
+   "entry_id": "k1797313171809809",
+   "category": "ninja",
+   "scope_ninja": [
+    "90448",
+    "90587"
+   ],
+   "weights": {
+    "9": 0.9,
+    "10": 0.9,
+    "11": 0.9,
+    "12": 0.9,
+    "15": 0.3,
+    "16": 0.675
+   }
+  },
+  {
+   "entry_id": "k1797330564410410",
+   "category": "summon",
+   "scope_ninja": [
+    "90274"
+   ],
+   "weights": {
+    "13": 0.675,
+    "15": 0.525,
+    "16": 0.3
+   }
+  },
+  {
+   "entry_id": "k1797330564518518",
+   "category": "scroll",
+   "scope_ninja": [
+    "90274"
+   ],
+   "weights": {
+    "13": 0.6,
+    "15": 0.3,
+    "16": 0.6
+   }
+  },
+  {
+   "entry_id": "k1797341085000000",
+   "category": "ninja",
+   "scope_ninja": [
+    "90183"
+   ],
+   "weights": {
+    "9": 0.375,
+    "11": 0.675,
+    "13": 0.9,
+    "15": 0.675
+   }
+  },
+  {
+   "entry_id": "k1797341085146146",
+   "category": "scroll",
+   "scope_ninja": [
+    "90183"
+   ],
+   "weights": {
+    "13": 0.6
+   }
+  },
+  {
+   "entry_id": "k1797341228450450",
+   "category": "summon",
+   "scope_ninja": [
+    "90448"
+   ],
+   "weights": {
+    "15": 0.9
+   }
+  }
+ ]
+}

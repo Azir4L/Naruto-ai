@@ -1,0 +1,29 @@
+{
+ "tag": "live1213",
+ "npz": "bc_live.npz",
+ "rows": 1429,
+ "train": 885,
+ "val": 544,
+ "val_files": 3,
+ "files": 11,
+ "classes": 15,
+ "in_dim": 24,
+ "dup_pct": 0.8,
+ "balacc": 0.1803,
+ "sd": 0.0062,
+ "two_sigma": 0.0044,
+ "per_seed": [
+  0.172,
+  0.185,
+  0.182,
+  0.176,
+  0.191,
+  0.174,
+  0.182,
+  0.179
+ ],
+ "tvd_model": 0.5524,
+ "tvd_data": 0.6415,
+ "delta_vs_base": -0.3081,
+ "verdict": "**显著**"
+}
